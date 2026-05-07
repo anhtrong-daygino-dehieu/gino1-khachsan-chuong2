@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chương 2 — 企画・広報業務 | Anh Trọng Dạy Gino</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0F2744;
+  --teal: #0D6B6B;
+  --gold: #C8951A;
+  --accent: #E8A820;
+  --navy-light: #E8F0FA;
+  --teal-light: #E0F4F4;
+  --gold-light: #FDF3DC;
+  --green: #1A7A4A;
+  --green-light: #E0F5EC;
+  --red: #B83232;
+  --red-light: #FDEAEA;
+  --bg: #F7F8FC;
+  --white: #FFFFFF;
+  --border: #DDE3EE;
+  --text: #1A1E2E;
+  --muted: #64708A;
+  --shadow: 0 4px 24px rgba(15,39,68,.08);
+  --shadow-lg: 0 12px 48px rgba(15,39,68,.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--navy);
+  padding: 20px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 16px rgba(15,39,68,.3);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-brand {
+  display: flex; flex-direction: column; gap: 2px;
+}
+.header-brand .chapter {
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); font-weight: 600;
+}
+.header-brand .title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 18px; font-weight: 700; color: #fff;
+}
+.header-brand .sub {
+  font-size: 11px; color: rgba(255,255,255,.55); margin-top: 1px;
+}
+.header-badge {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 11px; font-weight: 600;
+  color: rgba(255,255,255,.8);
+  letter-spacing: .04em;
+}
+
+/* ── TABS ── */
+.tabs {
+  background: var(--white);
+  border-bottom: 2px solid var(--border);
+  display: flex; overflow-x: auto;
+  padding: 0 24px;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  padding: 16px 20px;
+  border: none; background: none;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px; font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  white-space: nowrap;
+  transition: all .2s;
+  display: flex; align-items: center; gap: 7px;
+}
+.tab-btn:hover { color: var(--navy); }
+.tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); font-weight: 700; }
+.tab-icon { font-size: 15px; }
+
+/* ── CONTENT AREA ── */
+.content { display: none; padding: 28px 24px; max-width: 1100px; margin: 0 auto; }
+.content.active { display: block; }
+
+/* ══════════════════════════════════
+   TAB 1 — BẢNG TỪ VỰNG
+══════════════════════════════════ */
+.vocab-section { margin-bottom: 36px; }
+.section-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px;
+}
+.section-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--gold); flex-shrink: 0;
+}
+.section-title {
+  font-size: 15px; font-weight: 700; color: var(--navy);
+}
+.section-sub { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+.vocab-table {
+  width: 100%; border-collapse: collapse;
+  background: var(--white);
+  border-radius: 12px; overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.vocab-table th {
+  background: var(--navy);
+  color: rgba(255,255,255,.85);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .07em; text-transform: uppercase;
+  padding: 11px 16px; text-align: left;
+}
+.vocab-table td {
+  padding: 11px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.vocab-table tr:last-child td { border-bottom: none; }
+.vocab-table tr:hover td { background: var(--navy-light); }
+.td-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 15px; font-weight: 700; color: var(--navy);
+}
+.td-read { color: var(--gold); font-size: 12px; font-weight: 500; }
+.td-vn { color: var(--text); font-weight: 500; }
+.td-note { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.cat-badge {
+  display: inline-block;
+  padding: 2px 9px; border-radius: 100px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .04em;
+}
+.cat-plan { background: rgba(13,107,107,.12); color: var(--teal); }
+.cat-booking { background: rgba(15,39,68,.1); color: var(--navy); }
+.cat-kpi { background: rgba(200,149,26,.15); color: var(--gold); }
+.cat-pr { background: rgba(26,122,74,.12); color: var(--green); }
+.cat-web { background: rgba(184,50,50,.1); color: var(--red); }
+.cat-sns { background: rgba(130,60,180,.1); color: #7B3FA8; }
+
+/* search */
+.search-bar {
+  width: 100%; padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: 'Sora', sans-serif; font-size: 14px;
+  background: var(--white); color: var(--text);
+  outline: none; margin-bottom: 20px;
+  transition: border-color .2s;
+}
+.search-bar:focus { border-color: var(--gold); }
+.search-bar::placeholder { color: var(--muted); }
+
+/* filter chips */
+.filter-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.chip {
+  padding: 6px 14px; border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--white); color: var(--muted);
+  font-family: 'Sora', sans-serif; font-size: 12px;
+  cursor: pointer; transition: all .15s; font-weight: 500;
+}
+.chip:hover { border-color: var(--navy); color: var(--navy); }
+.chip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* ══════════════════════════════════
+   TAB 2 — FLASHCARD
+══════════════════════════════════ */
+.fc-container { max-width: 600px; margin: 0 auto; }
+.fc-progress-bar {
+  background: var(--border); border-radius: 100px;
+  height: 5px; margin-bottom: 20px; overflow: hidden;
+}
+.fc-progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold));
+  border-radius: 100px; transition: width .4s ease;
+}
+.fc-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px; font-size: 13px; color: var(--muted);
+}
+.fc-meta .known { color: var(--green); font-weight: 600; }
+
+.flashcard {
+  background: var(--white);
+  border-radius: 20px;
+  min-height: 280px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 40px 32px;
+  cursor: pointer;
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transition: transform .2s, box-shadow .2s;
+  user-select: none;
+}
+.flashcard:hover { transform: translateY(-3px); box-shadow: 0 20px 60px rgba(15,39,68,.18); }
+.flashcard::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--navy), var(--teal), var(--gold));
+}
+.fc-cat-tag {
+  position: absolute; top: 18px; left: 20px;
+  font-size: 10px; color: var(--muted);
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.fc-counter {
+  position: absolute; top: 18px; right: 20px;
+  font-size: 11px; color: var(--muted);
+}
+.fc-word {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 32px; font-weight: 700; color: var(--navy);
+  text-align: center; margin-bottom: 8px;
+}
+.fc-reading { font-size: 14px; color: var(--gold); font-weight: 500; margin-bottom: 6px; }
+.fc-tap { font-size: 12px; color: var(--muted); margin-top: 20px; opacity: .6; }
+
+.fc-back { display: none; text-align: center; width: 100%; }
+.fc-back.show { display: block; }
+.fc-meaning { font-size: 22px; font-weight: 700; color: var(--teal); margin: 14px 0 8px; }
+.fc-note { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+.fc-btns {
+  display: flex; gap: 12px; margin-top: 20px; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.fc-btns.show { opacity: 1; pointer-events: all; }
+.fc-btn {
+  flex: 1; max-width: 150px;
+  padding: 13px; border-radius: 12px;
+  border: 1.5px solid; cursor: pointer;
+  font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600;
+  transition: all .15s;
+}
+.fc-btn.again { border-color: var(--red); background: var(--red-light); color: var(--red); }
+.fc-btn.again:hover { background: var(--red); color: #fff; }
+.fc-btn.know { border-color: var(--green); background: var(--green-light); color: var(--green); }
+.fc-btn.know:hover { background: var(--green); color: #fff; }
+
+.fc-nav { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
+.fc-nav-btn {
+  padding: 9px 24px; border-radius: 100px;
+  border: 1px solid var(--border); background: var(--white);
+  color: var(--muted); font-family: 'Sora', sans-serif;
+  font-size: 13px; cursor: pointer; transition: all .15s;
+}
+.fc-nav-btn:hover { border-color: var(--navy); color: var(--navy); }
+.fc-nav-btn:disabled { opacity: .3; cursor: default; }
+
+.fc-shuffle-btn {
+  display: block; margin: 0 auto 20px;
+  padding: 9px 22px; border-radius: 100px;
+  border: 1px solid var(--border); background: var(--white);
+  color: var(--muted); font-family: 'Sora', sans-serif;
+  font-size: 12px; cursor: pointer; transition: all .15s;
+}
+.fc-shuffle-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ══════════════════════════════════
+   TAB 3 — BÀI TEST
+══════════════════════════════════ */
+.test-intro {
+  background: var(--white); border-radius: 16px;
+  padding: 32px; margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.test-intro h2 { font-size: 20px; color: var(--navy); margin-bottom: 8px; }
+.test-intro p { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.test-type-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px; }
+.test-type-card {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 12px; padding: 16px 12px; text-align: center;
+  cursor: pointer; transition: all .15s;
+}
+.test-type-card:hover { border-color: var(--gold); background: var(--gold-light); }
+.test-type-card.selected { border-color: var(--gold); background: var(--gold-light); }
+.test-type-icon { font-size: 24px; margin-bottom: 6px; }
+.test-type-name { font-size: 12px; font-weight: 600; color: var(--navy); }
+.test-type-desc { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.start-btn {
+  padding: 13px 36px; border-radius: 100px;
+  background: var(--navy); color: #fff;
+  border: none; font-family: 'Sora', sans-serif;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all .2s;
+}
+.start-btn:hover { background: var(--teal); transform: translateY(-2px); }
+
+/* test questions */
+.test-area { display: none; }
+.test-area.active { display: block; }
+.test-header {
+  background: var(--white); border-radius: 12px; padding: 16px 20px;
+  margin-bottom: 20px; display: flex; align-items: center; gap: 16px;
+  box-shadow: var(--shadow);
+}
+.test-progress { flex: 1; }
+.test-prog-bar { background: var(--border); border-radius: 100px; height: 6px; margin-top: 6px; }
+.test-prog-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); border-radius: 100px; transition: width .3s; }
+.test-score { font-size: 13px; font-weight: 700; color: var(--gold); }
+
+.q-card {
+  background: var(--white); border-radius: 16px;
+  padding: 28px; margin-bottom: 14px;
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.q-num { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 10px; }
+.q-word {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px; font-weight: 700; color: var(--navy);
+  margin-bottom: 4px;
+}
+.q-read { font-size: 13px; color: var(--gold); margin-bottom: 16px; }
+.q-instruction { font-size: 12px; color: var(--muted); margin-bottom: 14px; font-style: italic; }
+.q-opts { display: flex; flex-direction: column; gap: 9px; }
+.q-opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--bg);
+  cursor: pointer; transition: all .15s; font-size: 13px;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-light); }
+.q-opt:disabled { cursor: default; }
+.q-opt .opt-letter {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--white); border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0; color: var(--muted);
+}
+.q-opt.correct { background: var(--green-light); border-color: var(--green); color: var(--green); }
+.q-opt.correct .opt-letter { background: var(--green); border-color: var(--green); color: #fff; }
+.q-opt.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+.q-opt.wrong .opt-letter { background: var(--red); border-color: var(--red); color: #fff; }
+.q-opt.reveal { background: rgba(26,122,74,.06); border-color: rgba(26,122,74,.3); opacity: .6; }
+.q-feedback {
+  margin-top: 12px; padding: 10px 14px;
+  border-radius: 8px; font-size: 12.5px; line-height: 1.5;
+  display: none; animation: fadein .2s;
+}
+.q-feedback.show { display: block; }
+.q-feedback.ok { background: var(--green-light); border-left: 3px solid var(--green); color: #1A5A3A; }
+.q-feedback.ng { background: var(--red-light); border-left: 3px solid var(--red); color: #8A2020; }
+
+/* matching */
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-item {
+  padding: 12px 14px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--white);
+  cursor: pointer; transition: all .18s; font-size: 13px;
+  min-height: 52px; display: flex; align-items: center;
+}
+.match-item.jp { font-family: 'Noto Serif JP', serif; font-size: 15px; font-weight: 700; color: var(--navy); }
+.match-item:hover:not(.matched):not(.wrong) { border-color: var(--gold); background: var(--gold-light); }
+.match-item.selected { border-color: var(--teal); background: var(--teal-light); }
+.match-item.matched { border-color: var(--green); background: var(--green-light); opacity: .5; pointer-events: none; }
+.match-item.wrong { border-color: var(--red); background: var(--red-light); }
+
+/* fill blanks */
+.fill-sentence {
+  font-size: 16px; line-height: 2;
+  margin-bottom: 16px; color: var(--navy);
+}
+.fill-blank {
+  display: inline-block;
+  border-bottom: 2px solid var(--gold);
+  min-width: 80px; padding: 0 8px;
+  text-align: center; color: var(--gold);
+  font-weight: 700; cursor: pointer;
+}
+.fill-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.fill-opt {
+  padding: 8px 18px; border-radius: 100px;
+  border: 1.5px solid var(--border); background: var(--white);
+  font-family: 'Noto Serif JP', serif; font-size: 14px;
+  cursor: pointer; transition: all .15s;
+  font-weight: 600; color: var(--navy);
+}
+.fill-opt:hover { border-color: var(--gold); background: var(--gold-light); }
+.fill-opt.selected { border-color: var(--teal); background: var(--teal-light); }
+.fill-opt.correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
+.fill-opt.wrong { border-color: var(--red); background: var(--red-light); color: var(--red); }
+
+/* result */
+.result-card {
+  background: var(--white); border-radius: 20px;
+  padding: 40px; text-align: center;
+  box-shadow: var(--shadow-lg);
+  position: relative; overflow: hidden;
+}
+.result-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--navy), var(--teal), var(--gold));
+}
+.result-score { font-size: 72px; font-weight: 700; color: var(--navy); line-height: 1; }
+.result-score span { font-size: 24px; color: var(--muted); font-weight: 400; }
+.result-grade { font-size: 20px; font-weight: 700; color: var(--gold); margin: 12px 0 6px; }
+.result-note { font-size: 13px; color: var(--muted); }
+.retry-btn {
+  margin-top: 24px; padding: 13px 36px; border-radius: 100px;
+  background: var(--navy); color: #fff; border: none;
+  font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all .2s;
+}
+.retry-btn:hover { background: var(--teal); transform: translateY(-2px); }
+
+@keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ══════════════════════════════════
+   TAB 4 — LÝ THUYẾT
+══════════════════════════════════ */
+.theory-toc {
+  background: var(--white); border-radius: 14px; padding: 20px 24px;
+  margin-bottom: 28px; box-shadow: var(--shadow);
+}
+.theory-toc h3 { font-size: 13px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
+.toc-list { display: flex; flex-direction: column; gap: 8px; }
+.toc-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--navy); font-weight: 500;
+  cursor: pointer; transition: color .15s;
+}
+.toc-item:hover { color: var(--gold); }
+.toc-num { font-size: 11px; font-weight: 700; color: var(--gold); min-width: 20px; }
+
+.theory-section {
+  background: var(--white); border-radius: 16px;
+  padding: 28px; margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.theory-h1 {
+  font-size: 20px; font-weight: 700; color: var(--navy);
+  padding-bottom: 12px; border-bottom: 2px solid var(--navy);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.theory-h1 .num-badge {
+  background: var(--navy); color: #fff;
+  font-size: 12px; font-weight: 700;
+  padding: 3px 10px; border-radius: 100px;
+}
+.theory-h2 {
+  font-size: 15px; font-weight: 700; color: var(--teal);
+  margin: 20px 0 10px; display: flex; align-items: center; gap: 8px;
+}
+.theory-h2::before { content: ''; display: block; width: 4px; height: 16px; background: var(--teal); border-radius: 2px; }
+.theory-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px; color: #333; line-height: 1.9;
+  border-left: 3px solid var(--border); padding-left: 14px; margin-bottom: 8px;
+}
+.theory-vn {
+  font-size: 13px; color: var(--muted); font-style: italic;
+  line-height: 1.7; padding-left: 17px; margin-bottom: 16px;
+}
+.theory-vn strong { color: var(--navy); font-style: normal; }
+.theory-table {
+  width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px;
+}
+.theory-table th {
+  background: var(--navy); color: #fff;
+  padding: 9px 14px; text-align: left; font-weight: 600; font-size: 12px;
+}
+.theory-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.theory-table tr:nth-child(even) td { background: var(--navy-light); }
+.theory-table .jp { font-family: 'Noto Serif JP', serif; font-weight: 700; color: var(--navy); }
+
+.formula-box {
+  background: var(--navy); color: #fff;
+  border-radius: 12px; padding: 16px 20px;
+  margin: 14px 0; text-align: center;
+  font-family: 'Noto Serif JP', serif; font-size: 15px;
+}
+.formula-box .f-row { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.formula-box .fv { color: #90C8FF; font-weight: 700; font-size: 17px; }
+.formula-box .fo { color: #aaa; }
+.formula-box .fe { color: #FFD080; font-weight: 700; font-size: 17px; }
+.formula-box .fsub { font-size: 11px; color: rgba(255,255,255,.5); margin-top: 6px; }
+
+.note-box {
+  background: var(--gold-light); border-left: 4px solid var(--gold);
+  border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 14px 0;
+  font-size: 13px; color: #5a4000; line-height: 1.6;
+}
+.note-box strong { color: var(--gold); }
+
+.warn-box {
+  background: var(--red-light); border-left: 4px solid var(--red);
+  border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 14px 0;
+  font-size: 13px; color: var(--red); line-height: 1.6;
+}
+
+/* ══════════════════════════════════
+   TAB 5 — TRẮC NGHIỆM
+══════════════════════════════════ */
+.quiz-intro {
+  background: var(--white); border-radius: 16px; padding: 28px;
+  margin-bottom: 24px; box-shadow: var(--shadow); text-align: center;
+}
+.quiz-intro h2 { font-size: 20px; color: var(--navy); margin-bottom: 8px; }
+.quiz-intro p { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.quiz-start-btn {
+  padding: 13px 40px; border-radius: 100px;
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  color: #fff; border: none;
+  font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all .2s;
+}
+.quiz-start-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,39,68,.25); }
+
+.qz-card {
+  background: var(--white); border-radius: 14px;
+  overflow: hidden; margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.qz-q { background: var(--gold-light); padding: 18px 20px; }
+.qz-num { font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 7px; }
+.qz-jp { font-family: 'Noto Serif JP', serif; font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; line-height: 1.7; }
+.qz-vi { font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 14px; }
+.qz-opts { display: flex; flex-direction: column; gap: 7px; padding-left: 4px; }
+.qz-opt { font-family: 'Noto Serif JP', serif; font-size: 13.5px; color: var(--text); line-height: 1.7; }
+.qz-ans {
+  background: var(--white); border-top: 1px solid #e8d9b0;
+  padding: 12px 20px; font-size: 12.5px; color: var(--muted); line-height: 1.6;
+}
+.qz-ans .ans-label { font-weight: 700; color: var(--teal); margin-right: 4px; }
+.qz-ans .ans-correct { font-family: 'Noto Serif JP', serif; color: var(--teal); font-weight: 600; }
+
+/* score display */
+.score-strip {
+  background: var(--navy); border-radius: 12px; padding: 14px 20px;
+  display: flex; gap: 24px; align-items: center;
+  justify-content: center; margin-bottom: 20px;
+}
+.score-item { text-align: center; }
+.score-num { font-size: 24px; font-weight: 700; }
+.score-num.gold { color: var(--accent); }
+.score-num.green { color: #68E0A0; }
+.score-num.blue { color: #80C8FF; }
+.score-lbl { font-size: 10px; color: rgba(255,255,255,.5); letter-spacing: .06em; text-transform: uppercase; }
+
+/* responsive */
+@media (max-width: 640px) {
+  .test-type-grid { grid-template-columns: 1fr 1fr; }
+  .match-grid { grid-template-columns: 1fr; }
+  .fc-word { font-size: 24px; }
+  .theory-table { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-brand">
+    <div class="chapter">Chương 2</div>
+    <div class="title">企画・広報業務</div>
+    <div class="sub">Lập kế hoạch &amp; Truyền thông | Tokutei Gino 1</div>
+  </div>
+  <div class="header-badge">Anh Trọng Dạy Gino</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="switchTab('vocab')"><span class="tab-icon">📋</span> Bảng từ vựng</button>
+  <button class="tab-btn" onclick="switchTab('flash')"><span class="tab-icon">🃏</span> Flashcard</button>
+  <button class="tab-btn" onclick="switchTab('test')"><span class="tab-icon">🎯</span> Bài test</button>
+  <button class="tab-btn" onclick="switchTab('theory')"><span class="tab-icon">📖</span> Lý thuyết</button>
+  <button class="tab-btn" onclick="switchTab('quiz')"><span class="tab-icon">✏️</span> Trắc nghiệm</button>
+</nav>
+
+<!-- ═══════════════ TAB 1 — VOCAB ═══════════════ -->
+<div id="tab-vocab" class="content active">
+  <input type="text" class="search-bar" placeholder="Tìm từ tiếng Nhật, tiếng Việt, ghi chú..." oninput="filterVocab(this.value)" id="vocabSearch">
+  <div class="filter-chips">
+    <button class="chip active" onclick="filterChip('all', this)">Tất cả</button>
+    <button class="chip" onclick="filterChip('plan', this)">Gói lưu trú</button>
+    <button class="chip" onclick="filterChip('booking', this)">Đặt phòng</button>
+    <button class="chip" onclick="filterChip('kpi', this)">Chỉ số KPI</button>
+    <button class="chip" onclick="filterChip('pr', this)">Truyền thông</button>
+    <button class="chip" onclick="filterChip('web', this)">Website</button>
+    <button class="chip" onclick="filterChip('sns', this)">SNS</button>
+  </div>
+  <div class="score-strip">
+    <div class="score-item"><div class="score-num gold" id="totalCount">0</div><div class="score-lbl">Tổng từ</div></div>
+    <div class="score-item"><div class="score-num green" id="knownCount">0</div><div class="score-lbl">Đã thuộc</div></div>
+    <div class="score-item"><div class="score-num blue" id="progressPct">0%</div><div class="score-lbl">Tiến độ</div></div>
+  </div>
+  <table class="vocab-table" id="vocabTable">
+    <thead>
+      <tr>
+        <th>Từ</th><th>Đọc</th><th>Nghĩa</th><th>Ghi chú</th><th>Nhóm</th>
+      </tr>
+    </thead>
+    <tbody id="vocabBody"></tbody>
+  </table>
+</div>
+
+<!-- ═══════════════ TAB 2 — FLASHCARD ═══════════════ -->
+<div id="tab-flash" class="content">
+  <div class="fc-container">
+    <button class="fc-shuffle-btn" onclick="shuffleFlash()">🔀 Xáo trộn thẻ</button>
+    <div class="fc-progress-bar"><div class="fc-progress-fill" id="fcFill" style="width:0%"></div></div>
+    <div class="fc-meta">
+      <span id="fcMeta">Thẻ 1 / 0</span>
+      <span class="known">✓ <span id="fcKnown">0</span> đã thuộc</span>
+    </div>
+    <div class="flashcard" id="flashcard" onclick="flipFlash()">
+      <div class="fc-cat-tag" id="fcCat"></div>
+      <div class="fc-counter" id="fcCounter"></div>
+      <div id="fcFront">
+        <div class="fc-word" id="fcWord"></div>
+        <div class="fc-reading" id="fcRead"></div>
+        <div class="fc-tap">👆 Nhấn để xem nghĩa</div>
+      </div>
+      <div class="fc-back" id="fcBack">
+        <div class="fc-meaning" id="fcMeaning"></div>
+        <div class="fc-note" id="fcNote"></div>
+      </div>
+    </div>
+    <div class="fc-btns" id="fcBtns">
+      <button class="fc-btn again" onclick="markFlash(false)">✗ Chưa nhớ</button>
+      <button class="fc-btn know" onclick="markFlash(true)">✓ Đã thuộc</button>
+    </div>
+    <div class="fc-nav">
+      <button class="fc-nav-btn" id="fcPrev" onclick="prevFlash()">← Trước</button>
+      <button class="fc-nav-btn" id="fcNext" onclick="nextFlash()">Tiếp →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TAB 3 — TEST ═══════════════ -->
+<div id="tab-test" class="content">
+  <div id="testIntro" class="test-intro">
+    <h2>🎯 Bài test từ vựng</h2>
+    <p>Chọn dạng bài muốn luyện. Tất cả câu hỏi đều hiển thị cách đọc — chỉ hỏi nghĩa tiếng Việt.</p>
+    <div class="test-type-grid">
+      <div class="test-type-card selected" data-type="mc" onclick="selectTestType(this)">
+        <div class="test-type-icon">🔤</div>
+        <div class="test-type-name">Trắc nghiệm</div>
+        <div class="test-type-desc">4 đáp án chọn 1</div>
+      </div>
+      <div class="test-type-card" data-type="match" onclick="selectTestType(this)">
+        <div class="test-type-icon">🔗</div>
+        <div class="test-type-name">Nối cặp</div>
+        <div class="test-type-desc">Ghép từ với nghĩa</div>
+      </div>
+      <div class="test-type-card" data-type="fill" onclick="selectTestType(this)">
+        <div class="test-type-icon">✍️</div>
+        <div class="test-type-name">Chọn từ đúng</div>
+        <div class="test-type-desc">Điền vào câu</div>
+      </div>
+    </div>
+    <button class="start-btn" onclick="startTest()">Bắt đầu luyện tập</button>
+  </div>
+  <div id="testArea" class="test-area">
+    <div class="test-header">
+      <div class="test-progress">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)">
+          <span id="testProgText">Câu 1 / 10</span>
+          <span id="testScoreText">Điểm: 0</span>
+        </div>
+        <div class="test-prog-bar"><div class="test-prog-fill" id="testProgFill" style="width:0%"></div></div>
+      </div>
+      <button onclick="resetTest()" style="padding:7px 16px;border-radius:100px;border:1px solid var(--border);background:none;font-size:12px;cursor:pointer;color:var(--muted)">Thoát</button>
+    </div>
+    <div id="testQuestions"></div>
+    <div id="testResult" style="display:none">
+      <div class="result-card">
+        <div class="result-score" id="testResultScore">0 <span>/ 0</span></div>
+        <div class="result-grade" id="testResultGrade">—</div>
+        <div class="result-note" id="testResultNote">—</div>
+        <button class="retry-btn" onclick="startTest()">Làm lại</button>
+        &nbsp;
+        <button class="retry-btn" onclick="resetTest()" style="background:var(--muted)">Chọn dạng khác</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TAB 4 — LÝ THUYẾT ═══════════════ -->
+<div id="tab-theory" class="content">
+  <div class="theory-toc">
+    <h3>Mục lục</h3>
+    <div class="toc-list">
+      <div class="toc-item" onclick="scrollTo('th1')"><span class="toc-num">01</span> 企画業務とは — Nghiệp vụ lập kế hoạch</div>
+      <div class="toc-item" onclick="scrollTo('th2')"><span class="toc-num">02</span> Các loại gói lưu trú & hình thức đặt phòng</div>
+      <div class="toc-item" onclick="scrollTo('th3')"><span class="toc-num">03</span> 3 Chỉ số quản lý doanh thu: OCC · ADR · RevPAR</div>
+      <div class="toc-item" onclick="scrollTo('th4')"><span class="toc-num">04</span> 広報業務とは — Nghiệp vụ truyền thông</div>
+      <div class="toc-item" onclick="scrollTo('th5')"><span class="toc-num">05</span> Vận hành Website chính thức</div>
+      <div class="toc-item" onclick="scrollTo('th6')"><span class="toc-num">06</span> Vận hành SNS</div>
+    </div>
+  </div>
+
+  <div class="theory-section" id="th1">
+    <div class="theory-h1"><span class="num-badge">01</span> 企画業務（きかくぎょうむ）とは</div>
+    <div class="theory-jp">宿泊施設（しゅくはくしせつ）が提供（ていきょう）するサービスを活用（かつよう）し、お客様（きゃくさま）に喜（よろこ）んでいただけるような<strong>新プランの開発（かいはつ）やイベントを設計（せっけい）する</strong>仕事です。</div>
+    <div class="theory-vn">Là công việc tận dụng dịch vụ của cơ sở để <strong>phát triển gói mới và thiết kế sự kiện</strong>, mang lại trải nghiệm tốt nhất cho khách.</div>
+    <div class="theory-jp">ターゲットとする客層（きゃくそう）を正（ただ）しく設定（せってい）し、マーケティングによりそのニーズをしっかりと理解（りかい）し、適切（てきせつ）なプランを企画立案（きかくりつあん）していくことが重要（じゅうよう）です。</div>
+    <div class="theory-vn">Điều quan trọng là <strong>xác định đúng tệp khách hàng mục tiêu</strong>, hiểu rõ nhu cầu qua marketing, rồi mới lập kế hoạch. <strong>Khách trước — gói sau</strong>.</div>
+    <table class="theory-table">
+      <thead><tr><th>ターゲット / Tệp khách</th><th>プラン例 / Gói phù hợp</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">インバウンド客（海外からの旅行者）</td><td>宿泊 + 地域の日本文化体験</td></tr>
+        <tr><td class="jp">ベジタリアン・ビーガン</td><td>宿泊 + 地域の食材を生かした健康的食事</td></tr>
+        <tr><td class="jp">富裕層（ふゆうそう）</td><td>スイートルーム宿泊プラン</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="theory-section" id="th2">
+    <div class="theory-h1"><span class="num-badge">02</span> 各種プラン & 予約形態</div>
+    <div class="theory-h2">宿泊プランの種類 / Các loại gói lưu trú</div>
+    <table class="theory-table">
+      <thead><tr><th>Gói</th><th>Nội dung</th><th>Bán chủ yếu ở</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">１泊２食（いっぱくにしょく）</td><td>Bữa tối + Bữa sáng</td><td>旅館（りょかん）</td></tr>
+        <tr><td class="jp">B&amp;B（ベッド＆ブレックファースト）</td><td>Chỉ bữa sáng</td><td>ホテル</td></tr>
+        <tr><td class="jp">オールインクルーシブ</td><td>Tất cả — đồ uống, ăn nhẹ, hoạt động</td><td>リゾートホテル</td></tr>
+        <tr><td class="jp">連泊（れんぱく）</td><td>2 đêm trở lên liên tiếp</td><td>Có thể được giảm giá / ưu đãi</td></tr>
+      </tbody>
+    </table>
+    <div class="theory-h2">予約形態 / Hình thức đặt phòng</div>
+    <table class="theory-table">
+      <thead><tr><th>Từ</th><th>Nghĩa</th><th>Điểm quan trọng</th></tr></thead>
+      <tbody>
+        <tr><td class="jp">ダイレクトブッキング</td><td>Đặt phòng trực tiếp</td><td>Không qua OTA → Giảm 手数料（てすうりょう）hoa hồng</td></tr>
+        <tr><td class="jp">OTA</td><td>Đại lý du lịch trực tuyến</td><td>Booking.com, Expedia, Jalan...</td></tr>
+        <tr><td class="jp">ウォークイン</td><td>Khách vãng lai (không đặt trước)</td><td>Nhận nếu còn空室（くうしつ）</td></tr>
+        <tr><td class="jp">FIT</td><td>Free Independent Traveler</td><td>Tự lên kế hoạch, không theo tour</td></tr>
+        <tr><td class="jp">リピーター</td><td>Khách quen</td><td>Chi phí giữ chân thấp hơn khách mới</td></tr>
+        <tr><td class="jp">預り金（あずかりきん）/ デポジット</td><td>Tiền đặt cọc</td><td>Đảm bảo việc sử dụng dịch vụ</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="theory-section" id="th3">
+    <div class="theory-h1"><span class="num-badge">03</span> 経営指標（けいえいしひょう）— 3 Chỉ số quan trọng nhất</div>
+    <div class="note-box"><strong>⚠ Hay ra thi nhất:</strong> Phân biệt đúng 3 công thức OCC · ADR · RevPAR. Nhầm một công thức là mất điểm ngay.</div>
+
+    <div class="theory-h2">稼働率（かどうりつ）— OCC — Tỷ lệ lấp đầy phòng</div>
+    <div class="theory-jp">宿泊施設（しゅくはくしせつ）の部屋の稼働状況（かどうじょうきょう）を計る（はかる）数字（すうじ）です。</div>
+    <div class="theory-vn">Chỉ số đo lường tỷ lệ phòng đã bán trên tổng số phòng.</div>
+    <div class="formula-box">
+      <div class="f-row"><span class="fv">予約室数（よやくしつすう）</span><span class="fo">÷</span><span class="fv">総室数（そうしつすう）</span><span class="fo">×</span><span class="fv">100</span><span class="fo">=</span><span class="fe">稼働率 (%)</span></div>
+      <div class="fsub">Ví dụ: 100 phòng, 70 phòng đã bán → 稼働率 = 70%</div>
+    </div>
+
+    <div class="theory-h2">ADR — Average Daily Rate — Giá phòng trung bình</div>
+    <div class="theory-jp">客室（きゃくしつ）一室（いっしつ）あたりの平均販売単価（へいきんはんばいたんか）のことです。</div>
+    <div class="theory-vn">Giá bán trung bình mỗi phòng đã bán.</div>
+    <div class="formula-box">
+      <div class="f-row"><span class="fv">売上合計額（うりあげごうけいがく）</span><span class="fo">÷</span><span class="fv">稼働客室数（かどうきゃくしつすう）</span><span class="fo">=</span><span class="fe">ADR</span></div>
+      <div class="fsub">ADR cao → bán phòng giá tốt → doanh thu tăng | ADR thấp → chiến lược giá chưa phù hợp</div>
+    </div>
+
+    <div class="theory-h2">RevPAR — Revenue Per Available Room</div>
+    <div class="theory-jp">販売可能（はんばいかのう）な客室一室あたりの収益（しゅうえき）を表す（あらわす）値（あたい）のことです。</div>
+    <div class="theory-vn">Chỉ số tổng hợp nhất — xét cả tỷ lệ lấp đầy lẫn giá phòng cùng lúc.</div>
+    <div class="formula-box">
+      <div class="f-row"><span class="fv">OCC（稼働率）</span><span class="fo">×</span><span class="fv">ADR</span><span class="fo">=</span><span class="fe">RevPAR</span></div>
+      <div class="fsub">Cần cân bằng cả hai — giá quá cao thì OCC giảm, hạ giá thì doanh thu giảm</div>
+    </div>
+    <table class="theory-table">
+      <thead><tr><th>Tình huống</th><th>Kết quả</th></tr></thead>
+      <tbody>
+        <tr><td>Đặt giá quá cao</td><td>予約（よやく）が減り → 稼働率が下がる → RevPAR giảm</td></tr>
+        <tr><td>Hạ giá để tăng OCC</td><td>収益（しゅうえき）は上がらない → RevPAR vẫn thấp</td></tr>
+        <tr><td>Cân bằng OCC và ADR</td><td>RevPARが最大化（さいだいか）される ✓</td></tr>
+      </tbody>
+    </table>
+
+    <div class="theory-h2">ダイナミックプライシング & レベニューマネジメント</div>
+    <div class="theory-jp">ダイナミックプライシング：お客様の予約状況（よやくじょうきょう）や空室状況（くうしつじょうきょう）に応じて（おうじて）、客室の価格を高くしたり安くしたりする価格戦略（かかくせんりゃく）です。</div>
+    <div class="theory-vn"><strong>Định giá linh hoạt</strong> — điều chỉnh giá theo cung cầu thực tế.</div>
+    <div class="theory-jp">レベニューマネジメント：戦略的（せんりゃくてき）に客室の価格をコントロールし、収益を最大化（さいだいか）することです。ホテル業界（ぎょうかい）や航空業界（こうくうぎょうかい）など、在庫（ざいこ）を繰り越せない（くりこせない）産業（さんぎょう）で活用されています。</div>
+    <div class="warn-box">⚠ <strong>Bẫy hay ra thi:</strong> "レベニューマネジメントは日本で禁止されている" — câu này <strong>SAI</strong>. Không bị cấm tại Nhật!</div>
+  </div>
+
+  <div class="theory-section" id="th4">
+    <div class="theory-h1"><span class="num-badge">04</span> 広報業務（こうほうぎょうむ）とは</div>
+    <div class="theory-jp">自社（じしゃ）の活動内容（かつどうないよう）や宿泊施設などの商品（しょうひん）の情報発信（じょうほうはっしん）を行（おこな）う仕事のことです。</div>
+    <div class="theory-vn">Công việc phát thông tin về hoạt động và sản phẩm của cơ sở ra bên ngoài.</div>
+    <div class="theory-h2">4 Mục đích</div>
+    <table class="theory-table">
+      <thead><tr><th>Mục đích</th><th>Nội dung</th></tr></thead>
+      <tbody>
+        <tr><td>①</td><td>ステークホルダーに良く知ってもらい、良い関係（かんけい）を作る — Xây dựng mối quan hệ tốt với các bên liên quan</td></tr>
+        <tr><td>②</td><td>自社の企業価値（きぎょうかち）をあげる — Nâng cao giá trị thương hiệu</td></tr>
+        <tr><td>③</td><td>より多くの人に自社を知ってもらう — Nhiều người biết đến cơ sở hơn</td></tr>
+        <tr><td>④</td><td>他の宿泊施設との違い（ちがい）をはっきりさせる — Tạo sự khác biệt so với đối thủ</td></tr>
+      </tbody>
+    </table>
+    <div class="theory-h2">口コミ（くちこみ）— Review của khách</div>
+    <div class="theory-jp">お客様がチェックアウトした後、<strong>自分の体験（たいけん）を自分で発信する</strong>ものです。集客（しゅうきゃく）する時に<strong>大きな力（ちから）</strong>となります。</div>
+    <div class="theory-vn">Khách <strong>tự chia sẻ trải nghiệm</strong> sau check-out. Đây là công cụ thu hút khách mạnh nhất — vì người đọc tin hơn quảng cáo.</div>
+  </div>
+
+  <div class="theory-section" id="th5">
+    <div class="theory-h1"><span class="num-badge">05</span> 自社ホームページの運用 / Vận hành Website</div>
+    <div class="theory-jp">常（つね）に<strong>最新（さいしん）の情報</strong>をお客様にお届けできるように更新（こうしん）します。</div>
+    <div class="theory-vn">Luôn cập nhật thông tin mới nhất — đây là nguyên tắc số một.</div>
+    <table class="theory-table">
+      <thead><tr><th>Điểm</th><th>Nội dung</th><th>Từ khóa</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A</strong></td><td>Thiết kế và tính dễ dùng</td><td class="jp">ナビゲーション、レイアウト</td></tr>
+        <tr><td><strong>B</strong></td><td>Thông tin đầy đủ: giá, tiện nghi, bản đồ</td><td class="jp">施設情報（しせつじょうほう）の充実（じゅうじつ）</td></tr>
+        <tr><td><strong>C</strong></td><td>Ảnh và video hấp dẫn</td><td class="jp">魅力的（みりょくてき）な写真・動画</td></tr>
+        <tr><td><strong>D</strong></td><td>Hệ thống đặt phòng trực tuyến → Direct Booking</td><td class="jp">手数料（てすうりょう）を減らす</td></tr>
+        <tr><td><strong>E</strong></td><td>SEO — tối ưu thứ hạng Google</td><td class="jp">検索エンジン最適化（さいてきか）</td></tr>
+        <tr><td><strong>F</strong></td><td>Thu thập phản hồi khách</td><td class="jp">満足度（まんぞくど）を把握（はあく）</td></tr>
+        <tr><td><strong>G</strong></td><td>Cập nhật và bảo trì định kỳ</td><td class="jp">定期的（ていきてき）な更新（こうしん）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="theory-section" id="th6">
+    <div class="theory-h1"><span class="num-badge">06</span> SNSの運用方法 / Vận hành Mạng xã hội</div>
+    <div class="theory-jp">お客様とのコミュニケーションを強化（きょうか）し、施設の<strong>ブランドを育成（いくせい）</strong>することができます。</div>
+    <div class="theory-vn">Tăng cường giao tiếp với khách và phát triển thương hiệu.</div>
+    <table class="theory-table">
+      <thead><tr><th>Điểm</th><th>Nội dung</th><th>Từ khóa</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A</strong></td><td>Chiến lược nội dung — ảnh, sự kiện, khuyến mãi</td><td class="jp">コンテンツ戦略（せんりゃく）</td></tr>
+        <tr><td><strong>B</strong></td><td>Đăng bài đều đặn (vài lần/tuần ~ mỗi ngày)</td><td class="jp">定期的な投稿（とうこう）</td></tr>
+        <tr><td><strong>C</strong></td><td>Phản hồi nhanh, like và comment bài của khách</td><td class="jp">コミュニケーションの活性化（かっせいか）</td></tr>
+        <tr><td><strong>D</strong></td><td>Liên kết địa phương, gắn thẻ, chiến dịch chung</td><td class="jp">地域（ちいき）との連携（れんけい）</td></tr>
+        <tr><td><strong>E</strong></td><td>UGC — tận dụng ảnh và review của khách</td><td class="jp">ユーザー生成（せいせい）コンテンツ</td></tr>
+        <tr><td><strong>F</strong></td><td>Phân tích định kỳ, điều chỉnh chiến lược</td><td class="jp">分析（ぶんせき）と改善（かいぜん）</td></tr>
+      </tbody>
+    </table>
+    <div class="note-box"><strong>So sánh Website vs SNS:</strong> Website → cung cấp thông tin đặt phòng + Direct Booking. SNS → xây dựng thương hiệu + tương tác. 口コミ → do khách tự tạo, không kiểm soát được.</div>
+  </div>
+</div>
+
+<!-- ═══════════════ TAB 5 — TRẮC NGHIỆM ═══════════════ -->
+<div id="tab-quiz" class="content">
+  <div id="quizIntro" class="quiz-intro">
+    <h2>✏️ Trắc nghiệm luyện tập</h2>
+    <p>35 câu theo đúng format đề thi Tokutei Gino — 3 lựa chọn, có đáp án và giải thích.</p>
+    <button class="quiz-start-btn" onclick="showQuiz()">Xem đề &amp; đáp án</button>
+  </div>
+  <div id="quizArea" style="display:none" class="content active" style="padding:0">
+    <div id="quizContent"></div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════
+// DATA
+// ════════════════════════════════
+const VOCAB = [
+  { jp:'企画業務', read:'きかくぎょうむ', vn:'Nghiệp vụ lập kế hoạch', note:'Phát triển gói mới, thiết kế sự kiện', cat:'plan' },
+  { jp:'宿泊プラン', read:'しゅくはくプラン', vn:'Gói lưu trú', note:'Gói bao gồm phòng + các dịch vụ kèm theo', cat:'plan' },
+  { jp:'日帰りプラン', read:'ひがえりプラン', vn:'Gói trong ngày (không ngủ lại)', note:'Dùng dịch vụ nhưng không lưu trú', cat:'plan' },
+  { jp:'客層', read:'きゃくそう', vn:'Tệp khách hàng / Phân khúc khách', note:'Xác định đúng tệp để lập kế hoạch phù hợp', cat:'plan' },
+  { jp:'ターゲット', read:'ターゲット', vn:'Khách hàng mục tiêu (Target)', note:'ターゲットとする客層を正しく設定する', cat:'plan' },
+  { jp:'マーケティング', read:'マーケティング', vn:'Marketing / Nghiên cứu thị trường', note:'Hiểu nhu cầu khách hàng qua marketing', cat:'plan' },
+  { jp:'企画立案', read:'きかくりつあん', vn:'Lập kế hoạch / Đề xuất kế hoạch', note:'適切なプランを企画立案していく', cat:'plan' },
+  { jp:'インバウンド', read:'インバウンド', vn:'Khách du lịch nước ngoài vào Nhật', note:'海外からのインバウンド客層向けプラン', cat:'plan' },
+  { jp:'富裕層', read:'ふゆうそう', vn:'Tầng lớp giàu có / Khách hạng sang', note:'スイートルーム宿泊→富裕層向け', cat:'plan' },
+  { jp:'ベジタリアン', read:'ベジタリアン', vn:'Người ăn chay (không ăn thịt)', note:'地域の食材を生かした健康的食事→ベジタリアン客層', cat:'plan' },
+  { jp:'ビーガン', read:'ビーガン', vn:'Vegan (không dùng sản phẩm động vật)', note:'ベジタリアン、ビーガン客層向けプラン', cat:'plan' },
+  { jp:'１泊２食', read:'いっぱくにしょく', vn:'Gói 1 đêm 2 bữa (tối + sáng)', note:'主に旅館で販売されている', cat:'booking' },
+  { jp:'B&B', read:'ベッドアンドブレックファースト', vn:'Gói phòng + bữa sáng', note:'主にホテルで販売されている', cat:'booking' },
+  { jp:'オールインクルーシブ', read:'オールインクルーシブ', vn:'Gói trọn gói (All-inclusive)', note:'飲料・軽食・アクティビティ含む全費用込みプラン', cat:'booking' },
+  { jp:'連泊', read:'れんぱく', vn:'Lưu trú nhiều đêm liên tiếp', note:'2泊以上の連続した宿泊。割引や特典あり', cat:'booking' },
+  { jp:'ダイレクトブッキング', read:'ダイレクトブッキング', vn:'Đặt phòng trực tiếp (không qua trung gian)', note:'OTAなどを使わず直接予約。手数料負担を減らせる', cat:'booking' },
+  { jp:'OTA', read:'Online Travel Agent', vn:'Đại lý du lịch trực tuyến', note:'インターネットを介して旅行商品を提供する代理店', cat:'booking' },
+  { jp:'ウォークイン', read:'ウォークイン', vn:'Khách vãng lai (không đặt trước)', note:'事前の予約なしに直接来館すること', cat:'booking' },
+  { jp:'FIT', read:'Free Independent Traveler', vn:'Khách du lịch tự do', note:'ツアーを使わず自分でプランを作る個人旅行者', cat:'booking' },
+  { jp:'オールインクルーシブ', read:'オールインクルーシブ', vn:'Gói trọn gói (All-inclusive)', note:'飲料・軽食・アクティビティ含む全費用込みプラン', cat:'booking' },
+  { jp:'リピーター', read:'リピーター', vn:'Khách quen / Khách thường xuyên quay lại', note:'過去に利用し、何度も繰り返し利用するお客様', cat:'booking' },
+  { jp:'預り金', read:'あずかりきん', vn:'Tiền đặt cọc (Deposit)', note:'サービス利用を保証するために支払われる金額', cat:'booking' },
+  { jp:'稼働率', read:'かどうりつ', vn:'Tỷ lệ lấp đầy phòng (OCC)', note:'予約室数÷総室数×100', cat:'kpi' },
+  { jp:'ADR', read:'Average Daily Rate', vn:'Giá phòng trung bình', note:'売上合計額÷稼働客室数', cat:'kpi' },
+  { jp:'RevPAR', read:'RevPAR', vn:'Doanh thu mỗi phòng có thể bán', note:'稼働率(OCC)×客室平均単価(ADR)', cat:'kpi' },
+  { jp:'レベニューマネジメント', read:'レベニューマネジメント', vn:'Quản lý doanh thu (Revenue Management)', note:'需要に応じて客室価格をコントロールする戦略', cat:'kpi' },
+  { jp:'ダイナミックプライシング', read:'ダイナミックプライシング', vn:'Định giá linh hoạt theo nhu cầu', note:'予約状況・空室状況に応じて価格を調整する戦略', cat:'kpi' },
+  { jp:'収益', read:'しゅうえき', vn:'Doanh thu / Thu nhập', note:'収益を最大化させる', cat:'kpi' },
+  { jp:'需要', read:'じゅよう', vn:'Nhu cầu (Demand)', note:'需要と供給のバランス', cat:'kpi' },
+  { jp:'供給', read:'きょうきゅう', vn:'Cung (Supply)', note:'需要と供給のバランスが悪い場合', cat:'kpi' },
+  { jp:'価格戦略', read:'かかくせんりゃく', vn:'Chiến lược định giá', note:'適切な価格戦略が必要', cat:'kpi' },
+  { jp:'広報業務', read:'こうほうぎょうむ', vn:'Nghiệp vụ truyền thông / PR', note:'自社の活動や商品の情報発信を行う仕事', cat:'pr' },
+  { jp:'情報発信', read:'じょうほうはっしん', vn:'Phát thông tin / Truyền thông', note:'自社の情報をステークホルダーに発信する', cat:'pr' },
+  { jp:'ステークホルダー', read:'ステークホルダー', vn:'Các bên liên quan (Stakeholder)', note:'旅行者・取引先・株主・従業員・地域住民など', cat:'pr' },
+  { jp:'集客', read:'しゅうきゃく', vn:'Thu hút khách hàng', note:'SNSやホームページを活用した集客', cat:'pr' },
+  { jp:'口コミ', read:'くちこみ', vn:'Đánh giá / Review của khách', note:'チェックアウト後にお客様が自分で発信するもの', cat:'pr' },
+  { jp:'ブランド', read:'ブランド', vn:'Thương hiệu (Brand)', note:'施設のブランドを育成する', cat:'pr' },
+  { jp:'自社ホームページ', read:'じしゃホームページ', vn:'Website chính thức của cơ sở', note:'常に最新の情報をお客様に届けるために更新する', cat:'web' },
+  { jp:'更新', read:'こうしん', vn:'Cập nhật', note:'定期的に情報を更新・メンテナンスする', cat:'web' },
+  { jp:'掲載', read:'けいさい', vn:'Đăng tải / Đăng lên', note:'宿泊料金や施設案内を掲載する', cat:'web' },
+  { jp:'SEO', read:'SEO', vn:'Tối ưu hóa công cụ tìm kiếm', note:'検索エンジンでの表示順位を向上させる取り組み', cat:'web' },
+  { jp:'フィードバック', read:'フィードバック', vn:'Phản hồi (Feedback)', note:'顧客からのフィードバックを収集・分析する', cat:'web' },
+  { jp:'メンテナンス', read:'メンテナンス', vn:'Bảo trì / Duy trì', note:'定期的なウェブサイトのメンテナンスを行う', cat:'web' },
+  { jp:'SNS', read:'SNS', vn:'Mạng xã hội (Social Network Service)', note:'施設のブランドを育成するために活用する', cat:'sns' },
+  { jp:'コンテンツ戦略', read:'コンテンツせんりゃく', vn:'Chiến lược nội dung', note:'SNS上でシェアするコンテンツを計画する', cat:'sns' },
+  { jp:'投稿', read:'とうこう', vn:'Đăng bài / Post', note:'週に数回から毎日の投稿が一般的', cat:'sns' },
+  { jp:'ハッシュタグ', read:'ハッシュタグ', vn:'Hashtag', note:'ハッシュタグを通じてコンテンツを活発にする', cat:'sns' },
+  { jp:'フォロワー', read:'フォロワー', vn:'Người theo dõi (Follower)', note:'フォロワーの動向を定期的に分析する', cat:'sns' },
+  { jp:'いいね', read:'いいね', vn:'Thích / Like', note:'お客様の投稿にいいねをする', cat:'sns' },
+  { jp:'プロモーション', read:'プロモーション', vn:'Khuyến mãi / Quảng bá (Promotion)', note:'お得なプロモーション情報を提供する', cat:'sns' },
+  { jp:'地域連携', read:'ちいきれんけい', vn:'Liên kết địa phương', note:'地元の観光協会・企業と協力して観光を盛り上げる', cat:'sns' },
+  { jp:'UGC', read:'ユーザーせいせいコンテンツ', vn:'Nội dung do người dùng tạo (UGC)', note:'お客様が投稿した写真やレビューを活用する', cat:'sns' },
+];
+
+// deduplicate
+const seen = new Set();
+const VDATA = VOCAB.filter(v => { const k = v.jp+v.cat; if(seen.has(k)) return false; seen.add(k); return true; });
+
+const CAT_LABELS = { plan:'Gói lưu trú', booking:'Đặt phòng', kpi:'Chỉ số KPI', pr:'Truyền thông', web:'Website', sns:'SNS' };
+
+const QUIZ_DATA = [
+  { jp:'企画業務（きかくぎょうむ）の目的（もくてき）として正しいものはどれですか？', vi:'Mục đích của 企画業務 là gì?', opts:['お客様の個人情報（こじんじょうほう）を収集すること','宿泊施設のサービスを活用し、新プランの開発やイベントを設計すること','チェックインとチェックアウトの手続きを効率化すること'], ans:1, exp:'企画業務とは宿泊施設のサービスを活用し、新プランの開発やイベントを設計することです。 — Lập kế hoạch là tận dụng dịch vụ để phát triển gói mới và thiết kế sự kiện.' },
+  { jp:'新プランを企画立案（きかくりつあん）するとき、最初に行うことはどれですか？', vi:'Khi lập kế hoạch gói mới, làm gì trước tiên?', opts:['宿泊料金を下げる','ターゲットとする客層（きゃくそう）を正しく設定し、マーケティングによりニーズを理解する','SNSに投稿して反応を見る'], ans:1, exp:'ターゲット客層を先に設定してから計画を立てることが重要です。 — Xác định tệp khách hàng trước, rồi mới lập kế hoạch.' },
+  { jp:'１泊２食（いっぱくにしょく）プランについて正しいものはどれですか？', vi:'Gói 1泊2食 là gói như thế nào?', opts:['宿泊料金に朝食のみ含まれており、主にホテルで販売されている','宿泊料金に夕食と朝食が含まれており、主に旅館（りょかん）で販売されている','全てのサービス費用が含まれているプランである'], ans:1, exp:'1泊2食は夕食と朝食が含まれるプランで、主に旅館で販売されます。B&Bと混同しないように注意。 — Gói có bữa tối và bữa sáng. Chủ yếu bán ở ryokan.' },
+  { jp:'ダイレクトブッキングの施設側（しせつがわ）のメリットはどれですか？', vi:'Lợi ích của ダイレクトブッキング với cơ sở?', opts:['より多くの旅行者にリーチできる','手数料負担（てすうりょうふたん）を減らすことができる','チェックインの手続きが簡単になる'], ans:1, exp:'ダイレクトブッキングではOTAや旅行会社への手数料が不要になります。 — Không qua OTA nên không mất hoa hồng.' },
+  { jp:'稼働率（かどうりつ）の計算方法として正しいものはどれですか？', vi:'Công thức tính 稼働率 đúng là gì?', opts:['売上合計額÷稼働客室数','予約室数（よやくしつすう）÷総室数（そうしつすう）×100','稼働率×客室平均単価（きゃくしつへいきんたんか）'], ans:1, exp:'稼働率=予約室数÷総室数×100。 選択肢1はADR、選択肢3はRevPARの公式です。 — OCC = số phòng đã đặt ÷ tổng số phòng × 100.' },
+  { jp:'RevPARの計算方法として正しいものはどれですか？', vi:'Công thức RevPAR đúng là gì?', opts:['売上合計額÷総室数','稼働率（OCC）×客室平均単価（ADR）','予約室数÷稼働客室数×100'], ans:1, exp:'RevPAR=OCC×ADR。稼働率とADR両方を考慮した最も総合的な収益指標です。 — RevPAR = OCC × ADR.' },
+  { jp:'100室（しつ）の施設で70室が予約されている場合、稼働率（かどうりつ）は何パーセントですか？', vi:'Khách sạn 100 phòng, 70 phòng được đặt. OCC là bao nhiêu?', opts:['30%','70%','140%'], ans:1, exp:'70÷100×100=70%。 総室数が分母、予約室数が分子であることを覚えましょう。 — 70 ÷ 100 × 100 = 70%.' },
+  { jp:'レベニューマネジメントについて正しい説明はどれですか？', vi:'Mô tả đúng về レベニューマネジメント là gì?', opts:['日本のホテルでは法律（ほうりつ）で禁止されている','客室価格を一切変更しない固定価格戦略（こていかかくせんりゃく）のことである','需要（じゅよう）に応じて客室価格をコントロールし収益を最大化する戦略である'], ans:2, exp:'レベニューマネジメントは日本でも禁止されていません。ホテルや航空業界で広く活用されています。 — KHÔNG bị cấm tại Nhật. Câu 1 là bẫy rất hay ra.' },
+  { jp:'広報業務（こうほうぎょうむ）の目的として正しいものはどれですか？', vi:'Mục đích của 広報業務 là gì?', opts:['お客様のチェックインをスムーズに行うこと','自社の活動や商品の情報発信（じょうほうはっしん）を行い、ブランド価値（かち）を高めること','館内清掃（せいそう）の計画を立てること'], ans:1, exp:'広報業務は自社の情報を発信し、ブランド価値を高める仕事です。 — Truyền thông là phát thông tin để nâng cao giá trị thương hiệu.' },
+  { jp:'口コミ（くちこみ）の説明として正しいものはどれですか？', vi:'Mô tả đúng về 口コミ là gì?', opts:['宿泊施設がSNSに投稿する公式の宣伝（せんでん）','お客様がチェックアウト後に自分の体験（たいけん）を自分で発信するもの','旅行代理店が作成するパンフレット'], ans:1, exp:'口コミはお客様が自分の体験を発信するもので、集客に大きな力となります。 — Review do khách tự đăng — không phải quảng cáo của cơ sở.' },
+  { jp:'SEO（検索（けんさく）エンジン最適化（さいてきか））の目的として正しいものはどれですか？', vi:'Mục đích của SEO là gì?', opts:['SNSのフォロワー数（すう）を増やすこと','検索エンジンでのウェブサイトの表示順位（ひょうじじゅんい）を向上させること','オンライン予約の手続きを簡単にすること'], ans:1, exp:'SEOは検索エンジンでの表示順位を上げるための取り組みです。SNSとは別のものです。 — SEO nhằm cải thiện thứ hạng trên Google, không liên quan đến SNS.' },
+  { jp:'SNS活用（かつよう）の目的として正しいものはどれですか？', vi:'Mục đích dùng SNS trong khách sạn là gì?', opts:['スタッフのプライベートを発信するため','お客様とのコミュニケーションを強化し、施設のブランドを育成するため','競合他社の悪い口コミを拡散するため'], ans:1, exp:'SNS活用の目的はコミュニケーション強化と施設ブランドの育成です。 — Tăng tương tác với khách và xây dựng thương hiệu.' },
+  { jp:'UGC（ユーザー生成（せいせい）コンテンツ）の説明として正しいものはどれですか？', vi:'UGC là gì?', opts:['宿泊施設のスタッフが作成する公式コンテンツ','お客様が自分で投稿した写真やレビューなどのコンテンツ','旅行雑誌（ざっし）に掲載された記事'], ans:1, exp:'UGCはUser Generated Contentの略で、お客様が自分で投稿した写真やレビューのことです。 — UGC = nội dung do khách tự tạo.' },
+  { jp:'オールインクルーシブの説明として正しいものはどれですか？', vi:'Mô tả đúng về All-inclusive là gì?', opts:['宿泊料金に朝食のみ含まれているプラン','夕食と朝食が含まれているプラン','飲料（いんりょう）・軽食・アクティビティを含む全てのサービス費用が含まれているプラン'], ans:2, exp:'オールインクルーシブは全てのサービス費用が含まれているプランです。B&Bは朝食のみ、1泊2食は夕食+朝食です。 — Trọn gói gồm tất cả. B&B chỉ sáng. 1泊2食 là tối+sáng.' },
+  { jp:'FIT（Free Independent Traveler）の説明として正しいものはどれですか？', vi:'FIT là loại khách nào?', opts:['旅行会社のツアーパッケージを利用する団体旅行者','ツアーを使わず自分でプランを作り、現地で自由に行動する個人旅行者','初めて海外旅行をする旅行者'], ans:1, exp:'FITはFree Independent Travelerの略。自分でプランを立てて自由に行動する旅行者を指します。 — Khách tự lên kế hoạch, không theo tour.' },
+];
+
+const CAT_CLASS = { plan:'cat-plan', booking:'cat-booking', kpi:'cat-kpi', pr:'cat-pr', web:'cat-web', sns:'cat-sns' };
+
+// ════════════════════════════════
+// STATE
+// ════════════════════════════════
+let knownWords = new Set();
+let flashCards = [...VDATA];
+let fcIdx = 0, fcFlipped = false;
+let curCat = 'all';
+let testType = 'mc';
+let testScore = 0, testAnswered = 0, testTotal = 0;
+let matchSelected = null, matchDone = 0, matchTotal2 = 0;
+
+// ════════════════════════════════
+// TABS
+// ════════════════════════════════
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['vocab','flash','test','theory','quiz'][i] === tab);
+  });
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  if (tab === 'flash') renderFlash();
+  if (tab === 'vocab') renderVocab();
+}
+
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ════════════════════════════════
+// VOCAB TABLE
+// ════════════════════════════════
+function renderVocab(filter='', cat='all') {
+  const list = VDATA.filter(v => {
+    const matchCat = cat === 'all' || v.cat === cat;
+    const q = filter.toLowerCase();
+    const matchQ = !q || v.jp.toLowerCase().includes(q) || v.vn.toLowerCase().includes(q) || v.note.toLowerCase().includes(q) || v.read.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  const tbody = document.getElementById('vocabBody');
+  tbody.innerHTML = list.map(v => `
+    <tr>
+      <td class="td-jp">${v.jp}</td>
+      <td class="td-read">${v.read !== v.jp ? v.read : '—'}</td>
+      <td class="td-vn">${v.vn}</td>
+      <td class="td-note">${v.note}</td>
+      <td><span class="cat-badge ${CAT_CLASS[v.cat]}">${CAT_LABELS[v.cat]}</span></td>
+    </tr>
+  `).join('');
+  document.getElementById('totalCount').textContent = VDATA.length;
+  document.getElementById('knownCount').textContent = knownWords.size;
+  document.getElementById('progressPct').textContent = Math.round(knownWords.size / VDATA.length * 100) + '%';
+}
+
+function filterVocab(q) { renderVocab(q, curCat); }
+function filterChip(cat, el) {
+  curCat = cat;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderVocab(document.getElementById('vocabSearch').value, cat);
+}
+
+// ════════════════════════════════
+// FLASHCARD
+// ════════════════════════════════
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function shuffleFlash() { flashCards = shuffle(VDATA); fcIdx = 0; renderFlash(); }
+function renderFlash() {
+  if (!flashCards.length) return;
+  const v = flashCards[fcIdx];
+  document.getElementById('fcMeta').textContent = `Thẻ ${fcIdx+1} / ${flashCards.length}`;
+  document.getElementById('fcCounter').textContent = `${fcIdx+1}/${flashCards.length}`;
+  document.getElementById('fcCat').textContent = CAT_LABELS[v.cat] || '';
+  document.getElementById('fcWord').textContent = v.jp;
+  document.getElementById('fcRead').textContent = v.read !== v.jp ? v.read : '';
+  document.getElementById('fcMeaning').textContent = v.vn;
+  document.getElementById('fcNote').textContent = v.note;
+  document.getElementById('fcBack').classList.remove('show');
+  document.getElementById('fcBtns').classList.remove('show');
+  document.getElementById('fcFill').style.width = ((fcIdx+1)/flashCards.length*100)+'%';
+  document.getElementById('fcKnown').textContent = knownWords.size;
+  fcFlipped = false;
+  document.getElementById('fcPrev').disabled = fcIdx === 0;
+  document.getElementById('fcNext').disabled = fcIdx === flashCards.length-1;
+}
+
+function flipFlash() {
+  if (!fcFlipped) {
+    document.getElementById('fcBack').classList.add('show');
+    document.getElementById('fcBtns').classList.add('show');
+    fcFlipped = true;
+  }
+}
+
+function markFlash(know) {
+  const v = flashCards[fcIdx];
+  if (know) knownWords.add(v.jp); else knownWords.delete(v.jp);
+  renderVocab(document.getElementById('vocabSearch')?.value || '', curCat);
+  if (fcIdx < flashCards.length-1) { fcIdx++; renderFlash(); }
+}
+
+function prevFlash() { if (fcIdx > 0) { fcIdx--; renderFlash(); } }
+function nextFlash() { if (fcIdx < flashCards.length-1) { fcIdx++; renderFlash(); } }
+
+// ════════════════════════════════
+// TEST
+// ════════════════════════════════
+function selectTestType(el) {
+  document.querySelectorAll('.test-type-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  testType = el.dataset.type;
+}
+
+function startTest() {
+  document.getElementById('testIntro').style.display = 'none';
+  document.getElementById('testArea').classList.add('active');
+  document.getElementById('testResult').style.display = 'none';
+  testScore = 0; testAnswered = 0;
+  if (testType === 'mc') buildMCTest();
+  else if (testType === 'match') buildMatchTest();
+  else buildFillTest();
+}
+
+function resetTest() {
+  document.getElementById('testIntro').style.display = 'block';
+  document.getElementById('testArea').classList.remove('active');
+}
+
+function buildMCTest() {
+  const pool = shuffle(VDATA).slice(0, 10);
+  testTotal = pool.length;
+  updateTestHeader(0, testTotal, 0);
+  const wrap = document.getElementById('testQuestions');
+  wrap.innerHTML = '';
+  pool.forEach((q, qi) => {
+    const wrong = shuffle(VDATA.filter(v => v.jp !== q.jp)).slice(0,3);
+    const opts = shuffle([q, ...wrong]);
+    const ci = opts.indexOf(q);
+    const card = document.createElement('div');
+    card.className = 'q-card'; card.id = `mc${qi}`;
+    card.innerHTML = `
+      <div class="q-num">Câu ${qi+1}</div>
+      <div class="q-word">${q.jp}</div>
+      <div class="q-read">${q.read !== q.jp ? q.read : ''}</div>
+      <div class="q-instruction">Nghĩa tiếng Việt là gì?</div>
+      <div class="q-opts">
+        ${opts.map((o,oi)=>`
+          <div class="q-opt" id="mc${qi}_${oi}" onclick="checkMC(${qi},${oi},${ci})">
+            <span class="opt-letter">${['A','B','C','D'][oi]}</span>
+            <span>${o.vn}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="q-feedback" id="mcfb${qi}"></div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+function checkMC(qi, sel, correct) {
+  const card = document.getElementById(`mc${qi}`);
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  const ok = sel === correct;
+  for (let i = 0; i < 4; i++) {
+    const b = document.getElementById(`mc${qi}_${i}`);
+    if (!b) continue;
+    b.style.pointerEvents = 'none';
+    if (i === correct) b.classList.add(i === sel ? 'correct' : 'reveal');
+    else if (i === sel) b.classList.add('wrong');
+  }
+  if (ok) {
+    document.getElementById(`mc${qi}_${sel}`).classList.replace('reveal','correct');
+    document.getElementById(`mc${qi}_${correct}`).classList.replace('reveal','correct');
+  }
+  const fb = document.getElementById(`mcfb${qi}`);
+  const pool = document.querySelectorAll('.q-card');
+  const jpText = pool[qi].querySelector('.q-word').textContent;
+  const vocab = VDATA.find(v => v.jp === jpText);
+  if (ok) {
+    fb.className = 'q-feedback ok show';
+    fb.textContent = `✓ Chính xác! ${vocab?.note || ''}`;
+    testScore++;
+  } else {
+    const cBtn = document.getElementById(`mc${qi}_${correct}`);
+    fb.className = 'q-feedback ng show';
+    fb.textContent = `✗ Sai. Đáp án: ${cBtn?.querySelector('span:last-child')?.textContent || ''}`;
+  }
+  testAnswered++;
+  updateTestHeader(testAnswered, testTotal, testScore);
+  if (testAnswered === testTotal) setTimeout(showTestResult, 500);
+}
+
+function buildMatchTest() {
+  const pool = shuffle(VDATA).slice(0, 7);
+  matchTotal2 = pool.length; matchDone = 0; matchSelected = null;
+  const jp = shuffle([...pool]);
+  const vn = shuffle([...pool]);
+  updateTestHeader(0, matchTotal2, 0);
+  const wrap = document.getElementById('testQuestions');
+  wrap.innerHTML = `
+    <div class="q-card" style="padding:20px">
+      <div class="q-num">Nối từ</div>
+      <div class="q-instruction" style="margin-bottom:14px">Nhấn một từ tiếng Nhật rồi nhấn nghĩa tiếng Việt tương ứng</div>
+      <div class="match-grid">
+        <div class="match-col" id="matchLeft">
+          ${jp.map(v=>`<div class="match-item jp" data-jp="${v.jp}" onclick="selectMatch(this,'jp')">${v.jp}<br><small style="font-weight:400;font-size:11px;color:#888">${v.read !== v.jp ? v.read : ''}</small></div>`).join('')}
+        </div>
+        <div class="match-col" id="matchRight">
+          ${vn.map(v=>`<div class="match-item vn" data-jp="${v.jp}" onclick="selectMatch(this,'vn')">${v.vn}</div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function selectMatch(el, side) {
+  if (el.classList.contains('matched')) return;
+  if (!matchSelected) {
+    document.querySelectorAll('.match-item.selected').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected'); matchSelected = el;
+  } else {
+    if (el === matchSelected) { el.classList.remove('selected'); matchSelected = null; return; }
+    const a = matchSelected, b = el;
+    if (a.dataset.jp === b.dataset.jp) {
+      a.classList.remove('selected'); a.classList.add('matched');
+      b.classList.add('matched'); matchDone++;
+      matchSelected = null;
+      testScore++; testAnswered = matchDone;
+      updateTestHeader(matchDone, matchTotal2, testScore);
+      if (matchDone === matchTotal2) setTimeout(showTestResult, 400);
+    } else {
+      a.classList.remove('selected'); a.classList.add('wrong'); b.classList.add('wrong');
+      setTimeout(() => { a.classList.remove('wrong'); b.classList.remove('wrong'); }, 500);
+      matchSelected = null;
+    }
+  }
+}
+
+function buildFillTest() {
+  const SENTENCES = [
+    { sentence: '予約を____を使わずに直接受け付けることを__という。', blanks: ['OTA', 'ダイレクトブッキング'], opts: ['OTA', 'ダイレクトブッキング', '稼働率', 'リピーター', 'FIT'] },
+    { sentence: '稼働率の計算式は「予約室数÷____×100」である。', blanks: ['総室数'], opts: ['総室数', 'ADR', 'RevPAR', '客室平均単価', '売上合計'] },
+    { sentence: '____はOCCとADRを掛け合わせた指標（しひょう）である。', blanks: ['RevPAR'], opts: ['RevPAR', 'OTA', '稼働率', 'UGC', 'SEO'] },
+    { sentence: '過去に施設を利用し何度も戻ってくるお客様を____という。', blanks: ['リピーター'], opts: ['リピーター', 'ウォークイン', 'FIT', 'インバウンド', 'ステークホルダー'] },
+    { sentence: '検索エンジンでの表示順位を上げる取り組みを____という。', blanks: ['SEO'], opts: ['SEO', 'UGC', 'SNS', 'OTA', 'FIT'] },
+  ];
+  testTotal = SENTENCES.length; testAnswered = 0; testScore = 0;
+  updateTestHeader(0, testTotal, 0);
+  const wrap = document.getElementById('testQuestions');
+  wrap.innerHTML = '';
+  SENTENCES.forEach((s, si) => {
+    const card = document.createElement('div');
+    card.className = 'q-card'; card.id = `fill${si}`;
+    const parts = s.sentence.split('____');
+    let html = '';
+    parts.forEach((p, i) => {
+      html += `<span>${p}</span>`;
+      if (i < parts.length-1) html += `<span class="fill-blank" id="fb${si}_${i}">？</span>`;
+    });
+    card.innerHTML = `
+      <div class="q-num">Câu ${si+1} — Điền từ thích hợp</div>
+      <div class="fill-sentence" style="margin-bottom:16px">${html}</div>
+      <div class="fill-opts">
+        ${shuffle(s.opts).map(o=>`<button class="fill-opt" onclick="checkFill(${si}, '${o}', this, ${JSON.stringify(s.blanks)})">${o}</button>`).join('')}
+      </div>
+      <div class="q-feedback" id="fillfb${si}"></div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+function checkFill(si, opt, el, blanks) {
+  const card = document.getElementById(`fill${si}`);
+  if (card.classList.contains('done')) return;
+  const correct = blanks[0];
+  if (opt === correct) {
+    el.classList.add('correct');
+    document.getElementById(`fb${si}_0`).textContent = opt;
+    document.getElementById(`fb${si}_0`).style.color = 'var(--green)';
+    card.querySelectorAll('.fill-opt').forEach(b => b.disabled = true);
+    const fb = document.getElementById(`fillfb${si}`);
+    fb.className = 'q-feedback ok show'; fb.textContent = '✓ Chính xác!';
+    testScore++; card.classList.add('done');
+  } else {
+    el.classList.add('wrong');
+    setTimeout(() => el.classList.remove('wrong'), 600);
+    return;
+  }
+  testAnswered++;
+  updateTestHeader(testAnswered, testTotal, testScore);
+  if (testAnswered === testTotal) setTimeout(showTestResult, 500);
+}
+
+function updateTestHeader(done, total, score) {
+  document.getElementById('testProgText').textContent = `Câu ${done} / ${total}`;
+  document.getElementById('testScoreText').textContent = `Điểm: ${score}`;
+  document.getElementById('testProgFill').style.width = (done/total*100)+'%';
+}
+
+function showTestResult() {
+  const pct = Math.round(testScore / testTotal * 100);
+  document.getElementById('testResultScore').innerHTML = `${testScore} <span>/ ${testTotal}</span>`;
+  let grade, note;
+  if (pct === 100) { grade = '満点！完璧です 🎉'; note = 'Nắm vững toàn bộ từ vựng chương 2!'; }
+  else if (pct >= 80) { grade = '優秀 — Xuất sắc'; note = 'Gần thuộc hết rồi, ôn thêm phần sai nhé.'; }
+  else if (pct >= 60) { grade = 'まあまあ — Khá'; note = 'Cần ôn lại thêm. Quay lại Flashcard nhé.'; }
+  else { grade = '要復習 — Cần ôn lại'; note = 'Ôn flashcard thêm rồi làm lại nhé.'; }
+  document.getElementById('testResultGrade').textContent = grade;
+  document.getElementById('testResultNote').textContent = note;
+  document.getElementById('testResult').style.display = 'block';
+  document.getElementById('testResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ════════════════════════════════
+// QUIZ — TRẮC NGHIỆM
+// ════════════════════════════════
+function showQuiz() {
+  document.getElementById('quizIntro').style.display = 'none';
+  document.getElementById('quizArea').style.display = 'block';
+  const wrap = document.getElementById('quizContent');
+  wrap.innerHTML = QUIZ_DATA.map((q, i) => `
+    <div class="qz-card">
+      <div class="qz-q">
+        <div class="qz-num">問 ${String(i+1).padStart(2,'0')}</div>
+        <div class="qz-jp">${q.jp}</div>
+        <div class="qz-vi">${q.vi}</div>
+        <div class="qz-opts">
+          ${q.opts.map((o,oi)=>`<div class="qz-opt">${['1.','2.','3.'][oi]} ${o}</div>`).join('')}
+        </div>
+      </div>
+      <div class="qz-ans">
+        <span class="ans-label">Đáp án: ${q.ans+1}</span>
+        <span class="ans-correct">${q.opts[q.ans]}</span>
+        <span class="ans-note"> — ${q.exp}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ════════════════════════════════
+// INIT
+// ════════════════════════════════
+flashCards = shuffle(VDATA);
+renderVocab();
+renderFlash();
+</script>
+</body>
+</html>
